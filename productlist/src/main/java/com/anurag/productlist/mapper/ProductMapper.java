@@ -5,7 +5,7 @@ import com.anurag.productlist.entity.Category;
 import com.anurag.productlist.entity.Product;
 
 public class ProductMapper {
-    public  static ProductDTO toProductDto(Product product){
+    public  static ProductDTO toProductDTO(Product product){
         return new ProductDTO(
                 product.getId(),
                 product.getName(),
