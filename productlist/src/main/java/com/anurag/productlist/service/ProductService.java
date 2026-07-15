@@ -3,6 +3,7 @@ package com.anurag.productlist.service;
 import com.anurag.productlist.dto.ProductDTO;
 import com.anurag.productlist.entity.Category;
 import com.anurag.productlist.entity.Product;
+import com.anurag.productlist.exception.CategoryNotFoundException;
 import com.anurag.productlist.mapper.ProductMapper;
 import com.anurag.productlist.repository.CategoryRepository;
 import com.anurag.productlist.repository.ProductRepository;
@@ -18,7 +19,7 @@ public class ProductService {
     private CategoryRepository categoryRepository;
     public ProductDTO createProduct(ProductDTO productDTO){
 
-        Category category=categoryRepository.findById(productDTO.getCategoryId()).orElseThrow(()->new RuntimeException("Category not found"));
+        Category category=categoryRepository.findById(productDTO.getCategoryId()).orElseThrow(()->new CategoryNotFoundException("Category not found"));
      Product product= ProductMapper.toProductEntity(productDTO,category);
      product=productRepository.save(product);
       return ProductMapper.toProductDTO(product);
